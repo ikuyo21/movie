@@ -2,12 +2,6 @@
 
 As of 17 December 2026. The site runs, and every page and control exists. Open here are decisions only the owner can make, things a public site needs, and checks that were not made or not repeated after the last changes.
 
-## Decide
-
-- [ ] **Name, colours, typeface and icon.** All four are proposals. The icon is a plain amber square that holds the place of a real one. [DESIGN.md](DESIGN.md) lists the file each one lives in. Settle the name before anyone puts the player on their site: its messages carry it as `source`, and so does the explanation in `components/embed/hears.tsx`.
-- [ ] **Free films or TMDB.** The site does one or the other, depending on whether a TMDB key is set. With TMDB only trailers play.
-- [ ] **A licence for the code.** There is none, which is fine while the repository is private. Choose one before making it public.
-
 ## Before it goes online
 
 - [ ] Nothing is deployed yet. Choose a host that can run a Next.js server.
