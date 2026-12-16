@@ -1,0 +1,54 @@
+.footer {
+  display: grid;
+  gap: 1.5rem 4rem;
+  margin-top: clamp(4rem, 8vw, 7rem);
+  padding: 2.5rem var(--gutter) 3rem;
+  border-top: 1px solid var(--rail);
+  color: var(--usher);
+  font-size: 0.9375rem;
+}
+
+/* A page with a colour of its own runs right down to the footer. */
+:global(main:has(> [data-room])) + .footer {
+  margin-top: 0;
+  border-top: 0;
+}
+
+.footer p {
+  max-width: 30rem;
+}
+
+.footer p a {
+  color: var(--screen);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  margin-inline: -0.25rem;
+}
+
+.footer li a:hover {
+  color: var(--screen);
+}
+
+@media (min-width: 60rem) {
+  .footer {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .footer ul {
+    margin-top: -0.625rem;
+  }
+}

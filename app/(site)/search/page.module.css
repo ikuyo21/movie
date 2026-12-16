@@ -1,0 +1,83 @@
+.page {
+  padding-top: calc(var(--bar) + 1.5rem);
+}
+
+.page h1 {
+  padding: 0 var(--gutter);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: flex;
+  gap: 0.5rem;
+  max-width: calc(44rem + var(--gutter) * 2);
+  margin-top: 1.5rem;
+  padding: 0 var(--gutter);
+}
+
+.form input[type='search'] {
+  flex: 1;
+  min-width: 0;
+  height: 2.875rem;
+  padding: 0 1rem;
+  border: 1px solid var(--room-edge);
+  border-radius: var(--control);
+  background: var(--seat);
+  font-size: 1.0625rem;
+}
+
+.form input::placeholder {
+  color: var(--usher);
+  opacity: 1;
+}
+
+.scopes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 0 var(--gutter);
+  margin: 1.25rem 0 1.5rem;
+}
+
+.scopes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border-bottom: 2px solid transparent;
+  color: var(--usher);
+  font-weight: 600;
+}
+
+.scopes a:hover {
+  color: var(--screen);
+}
+
+.scopes a[aria-current] {
+  border-color: var(--tint);
+  color: var(--screen);
+}
+
+.scopes span {
+  margin-left: auto;
+  color: var(--usher);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 23rem) {
+  .scopes span {
+    flex-basis: 100%;
+    margin-top: 0.75rem;
+  }
+}
+
+.none {
+  padding: 1rem var(--gutter);
+  font-size: 1.125rem;
+}

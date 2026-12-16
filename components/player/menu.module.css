@@ -1,0 +1,124 @@
+.menu {
+  position: relative;
+}
+
+.panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.5rem);
+  display: grid;
+  gap: 0.75rem;
+  width: max-content;
+  min-width: 13rem;
+  max-width: 22rem;
+  max-height: min(72dvh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rail) transparent;
+  padding: 0.75rem;
+  border: 1px solid var(--rail);
+  border-radius: var(--gate-small);
+  background: var(--seat);
+}
+
+.choices {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0.125rem 0.5rem 0.375rem;
+  color: var(--usher);
+  font-size: 0.8125rem;
+}
+
+.choices label,
+.links a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.5rem;
+  padding: 0 0.5rem;
+  border-radius: var(--control);
+  font-size: 0.9375rem;
+}
+
+.choices label:hover,
+.links a:hover {
+  background: var(--seat-up);
+}
+
+.choices label:has(:focus-visible),
+.links a:focus-visible {
+  outline: 2px solid var(--screen);
+  outline-offset: -2px;
+}
+
+.choices input {
+  appearance: none;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin: 0;
+  border: 2px solid var(--usher);
+  border-radius: 2px;
+  outline: none;
+}
+
+.choices input:checked {
+  border-color: var(--tint);
+  background: var(--tint);
+}
+
+.choices label:has(:checked),
+.links a[aria-current] {
+  color: var(--tint);
+  font-weight: 600;
+}
+
+.links a {
+  padding-block: 0.375rem;
+  line-height: 1.3;
+}
+
+.links span {
+  flex: none;
+  width: 1.25rem;
+  color: var(--usher);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.links a[aria-current] span {
+  color: inherit;
+}
+
+@media (pointer: coarse) {
+  .choices label,
+  .links a {
+    min-height: 2.75rem;
+  }
+}
+
+/* Above the buttons and as wide as the screen, so nothing is cut off. */
+@media (max-width: 30rem) {
+  .panel {
+    position: fixed;
+    inset: auto 0.75rem calc(4rem + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    max-height: 60dvh;
+  }
+}
+
+@media (max-height: 20rem) {
+  .panel {
+    position: fixed;
+    right: 0.75rem;
+    bottom: 4rem;
+    max-height: calc(100dvh - 4.5rem);
+  }
+}

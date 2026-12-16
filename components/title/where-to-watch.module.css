@@ -1,0 +1,52 @@
+.kinds {
+  display: grid;
+  gap: 1.5rem 3rem;
+  padding: 0 var(--gutter);
+}
+
+.kinds h3 {
+  color: var(--usher);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  font-stretch: 100%;
+}
+
+.kinds ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.kinds li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.kinds img {
+  border-radius: var(--control);
+}
+
+.link {
+  margin: 1.25rem var(--gutter) 0;
+}
+
+.link a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--tint);
+  font-weight: 600;
+}
+
+.link a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 60rem) {
+  .kinds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

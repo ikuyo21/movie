@@ -1,0 +1,59 @@
+.strip {
+  --strip-height: clamp(8.5rem, 14.5vw, 13rem);
+  position: relative;
+}
+
+.arrows {
+  display: none;
+  gap: 0.25rem;
+  margin: 0 -0.75rem -0.5rem auto;
+}
+
+.arrows button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--control);
+  color: var(--screen);
+  transition: background var(--quick) linear, color var(--quick) linear;
+}
+
+.arrows button:hover:not([aria-disabled='true']) {
+  background: var(--seat-up);
+}
+
+.arrows button[aria-disabled='true'] {
+  color: var(--rail);
+  cursor: default;
+}
+
+/* Runs to both edges of the window and starts in line with the heading. */
+.track {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px var(--gutter);
+  margin: -4px 0;
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track > li {
+  flex: none;
+  width: calc(var(--strip-height) * var(--ratio));
+  max-width: calc(100vw - var(--gutter) * 2);
+  scroll-snap-align: start;
+}
+
+@media (hover: hover) and (min-width: 48rem) {
+  .arrows {
+    display: flex;
+  }
+}

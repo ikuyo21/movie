@@ -1,0 +1,55 @@
+.picture {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: var(--ratio);
+  border-radius: var(--gate-small);
+  background: var(--seat);
+}
+
+/* Laid out larger than the box and shifted, so black bars saved into the file fall outside. */
+.picture img,
+.picture video {
+  position: absolute;
+  top: calc(-100% * var(--y, 0) / var(--h, 1));
+  left: calc(-100% * var(--x, 0) / var(--w, 1));
+  width: calc(100% / var(--w, 1));
+  height: calc(100% / var(--h, 1));
+  max-width: none;
+  object-fit: cover;
+}
+
+.picture video {
+  opacity: 0;
+  transition: opacity 240ms linear;
+}
+
+.picture video[data-playing] {
+  opacity: 1;
+}
+
+/* Multiply dyes the whites and leaves the blacks, which is what tinting the film base did. */
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--tint);
+  mix-blend-mode: multiply;
+}
+
+.onDemand {
+  opacity: 0;
+  transition: opacity var(--quick) linear;
+}
+
+a:focus-visible .onDemand,
+[data-lit] .onDemand {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  a:hover .onDemand,
+  button:hover .onDemand {
+    opacity: 1;
+  }
+}

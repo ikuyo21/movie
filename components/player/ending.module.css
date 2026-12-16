@@ -1,0 +1,94 @@
+.ending {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: safe center;
+  justify-items: start;
+  gap: 1.5rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--rail) transparent;
+  padding: 5rem var(--gutter) 7rem;
+  background: rgb(0 0 0 / 0.95);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.next {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.next p {
+  color: var(--tint);
+  font-weight: 600;
+}
+
+.next h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.more {
+  width: 100%;
+}
+
+.more h2 {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Two to a row on a phone, one row of four anywhere wider. */
+.more ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.75rem;
+  max-width: 64rem;
+}
+
+@media (min-width: 48rem) {
+  .more ul {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .more li {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+  }
+}
+
+/* A small frame on someone's page. The controls step aside for this one. */
+@media (max-height: 20rem) {
+  .ending {
+    gap: 0.625rem;
+    padding: 3.25rem 1rem 1rem;
+  }
+
+  .next {
+    gap: 0.25rem;
+    margin: 0;
+  }
+
+  .next h2 {
+    margin-bottom: 0.25rem;
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+
+  /* Both answers to the countdown have to fit side by side in 320 pixels. */
+  .ending .actions > * {
+    padding-inline: 0.75rem;
+    font-size: 0.9375rem;
+  }
+}

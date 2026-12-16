@@ -1,0 +1,27 @@
+.compact {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--control);
+  background: rgb(16 15 14 / 0.86);
+  color: var(--screen);
+  transition: background var(--quick) linear, color var(--quick) linear;
+}
+
+.compact:hover,
+.compact[aria-pressed='true'] {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.compact:active {
+  transform: translateY(1px);
+}
+
+@media (pointer: coarse) {
+  .compact {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}

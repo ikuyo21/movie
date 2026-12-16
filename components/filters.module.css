@@ -1,0 +1,100 @@
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.genres {
+  display: flex;
+  gap: 0.375rem;
+  overflow-x: auto;
+  padding: 3px var(--gutter);
+  margin: -3px 0;
+  scrollbar-width: none;
+}
+
+.genres::-webkit-scrollbar {
+  display: none;
+}
+
+.genres li {
+  flex: none;
+}
+
+.genres a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem 0 0.75rem;
+  border-radius: var(--control);
+  background: rgb(255 255 255 / 0.07);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: background var(--quick) linear, color var(--quick) linear;
+}
+
+.genres a:hover {
+  background: rgb(255 255 255 / 0.13);
+}
+
+.genres a[aria-current] {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.dye {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 2px;
+  background: var(--tint);
+}
+
+.genres a[aria-current] .dye {
+  background: var(--on-tint);
+}
+
+.count {
+  color: var(--usher);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.genres a[aria-current] .count {
+  color: inherit;
+}
+
+.menus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 var(--gutter);
+}
+
+/* Narrow enough to break into two even lines. */
+@media (min-width: 60rem) {
+  .genres {
+    flex-wrap: wrap;
+    overflow: visible;
+    max-width: calc(51rem + var(--gutter) * 2);
+  }
+}
+
+@media (min-width: 88rem) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .genres {
+    padding-right: 2rem;
+  }
+
+  .menus {
+    justify-content: flex-end;
+    padding-left: 0;
+  }
+}

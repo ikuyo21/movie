@@ -1,0 +1,16 @@
+# Installed and built
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Keys and local settings
+.env*
+!.env.example
+*.pem
+
+# Left behind by tools and systems
+.vercel
+*.log
+.DS_Store
+Thumbs.db

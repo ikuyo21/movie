@@ -1,0 +1,261 @@
+/* Registered, so the browser can fade one tint into the next. */
+@property --tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #f0bf72;
+}
+
+:root {
+  --house: #100f0e;
+  --seat: #1b1918;
+  --seat-up: #262321;
+  --rail: #3a3633;
+  --screen: #f4f1ec;
+  --usher: #b3aba2;
+
+  --lamplight: #f0bf72;
+  --straw: #e8d271;
+  --rose: #f2a3a8;
+  --verdigris: #7fcdb4;
+  --night: #94b4ec;
+  --ember: #f2a071;
+  --violet: #c5abec;
+  --ice: #8fcde6;
+  --rust: #dc9a86;
+  --silver: #cfd0d2;
+  --spring: #b3d584;
+
+  --tint: var(--lamplight);
+  --on-tint: #17130e;
+
+  --gate: 10px;
+  --gate-small: 6px;
+  --control: 4px;
+
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --bar: 4rem;
+  --tabs: 0px;
+
+  --wide: 118%;
+  --narrow: 68%;
+
+  --quick: 160ms;
+  --room-fade: 600ms;
+  --settle: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+[data-tint='lamplight'] {
+  --tint: var(--lamplight);
+}
+
+[data-tint='straw'] {
+  --tint: var(--straw);
+}
+
+[data-tint='rose'] {
+  --tint: var(--rose);
+}
+
+[data-tint='verdigris'] {
+  --tint: var(--verdigris);
+}
+
+[data-tint='night'] {
+  --tint: var(--night);
+}
+
+[data-tint='ember'] {
+  --tint: var(--ember);
+}
+
+[data-tint='violet'] {
+  --tint: var(--violet);
+}
+
+[data-tint='ice'] {
+  --tint: var(--ice);
+}
+
+[data-tint='rust'] {
+  --tint: var(--rust);
+}
+
+[data-tint='silver'] {
+  --tint: var(--silver);
+}
+
+[data-tint='spring'] {
+  --tint: var(--spring);
+}
+
+/* Mixed again wherever the tint changes, because a variable keeps the value it was declared with. */
+:root,
+[data-tint] {
+  --room: oklch(from var(--tint) 0.225 calc(c * 0.46) h);
+  --room-up: oklch(from var(--tint) 0.285 calc(c * 0.46) h);
+  --room-line: oklch(from var(--tint) 0.43 calc(c * 0.5) h);
+  /* Outlines of fields and buttons, which have to be found. Lines that only divide can be fainter. */
+  --room-edge: oklch(from var(--tint) 0.57 calc(c * 0.5) h);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--house);
+  scroll-padding-block: calc(var(--bar) + 1rem) calc(var(--tabs) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--house);
+  color: var(--screen);
+  font-family: var(--font-archivo), 'Segoe UI', system-ui, sans-serif;
+  font-size: 1rem;
+  font-stretch: 100%;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-stretch: var(--wide);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+video,
+svg {
+  display: block;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: inherit;
+}
+
+a[href],
+button,
+summary,
+select,
+label[for],
+[role='slider'] {
+  cursor: pointer;
+}
+
+:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--screen);
+  outline-offset: 3px;
+}
+
+/* Places the focus is sent to. Nothing there can be pressed. */
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
+
+::selection {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.hidden-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--screen);
+  color: var(--house);
+  border-radius: var(--control);
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+/* Room for the bar fixed to the bottom of small screens. */
+@media (max-width: 51.99rem) {
+  :root {
+    --tabs: calc(3.5rem + 1px + env(safe-area-inset-bottom));
+  }
+}
+
+/* The header scrolls away here. */
+@media (max-width: 51.99rem) and (max-height: 30rem) {
+  html {
+    scroll-padding-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

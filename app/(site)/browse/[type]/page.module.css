@@ -1,0 +1,52 @@
+.page {
+  padding: calc(var(--bar) + 1.5rem) 0 clamp(3rem, 6vw, 5rem);
+  transition: background-color var(--room-fade) linear;
+}
+
+.page[data-room] {
+  background-color: var(--room);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 0 var(--gutter);
+}
+
+.head h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.page[data-room] h1 {
+  color: var(--tint);
+}
+
+.head p {
+  color: var(--usher);
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--usher);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.clear:hover {
+  color: var(--screen);
+}
+
+.none {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 2rem var(--gutter);
+  font-size: 1.125rem;
+}

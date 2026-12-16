@@ -1,0 +1,64 @@
+.facts {
+  padding: 0 var(--gutter);
+  max-width: calc(52rem + var(--gutter) * 2);
+}
+
+.facts dl > div,
+.files li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--room-line);
+}
+
+.files li {
+  grid-template-columns: minmax(0, 1fr) auto;
+  row-gap: 0.125rem;
+}
+
+.files p {
+  grid-column: 1 / -1;
+  font-size: 0.9375rem;
+}
+
+.facts dt,
+.files :is(span, p) {
+  color: var(--usher);
+}
+
+.facts a {
+  text-decoration: underline;
+  text-decoration-color: var(--room-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+
+.facts a:hover {
+  color: var(--tint);
+  text-decoration-color: currentcolor;
+}
+
+/* As tall as the row it is in. */
+.facts dd a,
+.files a {
+  display: inline-block;
+  min-width: 2.75rem;
+  padding-block: 0.625rem;
+  margin-block: -0.625rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  border-top: 1px solid var(--room-line);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  margin-inline: -0.25rem;
+}

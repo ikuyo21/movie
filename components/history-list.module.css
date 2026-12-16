@@ -1,0 +1,95 @@
+.history {
+  display: grid;
+  gap: 2.5rem;
+  max-width: calc(56rem + var(--gutter) * 2);
+  padding: 0 var(--gutter);
+}
+
+.history h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.history li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--rail);
+}
+
+.row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.75rem 0;
+}
+
+.still {
+  border-radius: var(--control);
+}
+
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 4px;
+  background: rgb(0 0 0 / 0.6);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--tint);
+}
+
+.words {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-stretch: 108%;
+  line-height: 1.25;
+  transition: color var(--quick) linear;
+}
+
+.facts {
+  color: var(--usher);
+  font-size: 0.9375rem;
+}
+
+.history li > button {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+}
+
+.clear {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.clear p {
+  margin-right: 0.5rem;
+}
+
+@media (hover: hover) {
+  .row:hover .title {
+    color: var(--tint);
+  }
+}
+
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}

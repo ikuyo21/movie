@@ -1,0 +1,269 @@
+.room {
+  --stage: clamp(22rem, 100dvh - 15.5rem, 46rem);
+  background: var(--room);
+  transition: --tint var(--room-fade) linear;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--bar);
+}
+
+/* As high as the tallest picture needs. The rest hang from the bottom edge, so nothing jumps when they trade places. */
+.frames {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--tallest);
+}
+
+.frame {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 320ms linear, visibility 0s 320ms;
+}
+
+.frame[data-on] {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 320ms linear;
+}
+
+.picture {
+  border-radius: 0;
+}
+
+.pause {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--control);
+  background: rgb(16 15 14 / 0.8);
+  transition: background var(--quick) linear, color var(--quick) linear;
+}
+
+.pause:hover {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+/* All the texts share one place, so the longest sets the height and switching moves nothing below. */
+.words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  order: 3;
+}
+
+.text {
+  grid-area: 1 / 1;
+  align-self: end;
+  container-type: inline-size;
+  padding: 1.25rem var(--gutter) 2.5rem;
+}
+
+.text:not([data-on]) {
+  visibility: hidden;
+}
+
+.facts {
+  color: var(--tint);
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+
+/* Sized so the widest word nearly fills the column, up to a limit. */
+.title {
+  --most: 3.75rem;
+  margin: 0.5rem 0 0.875rem -0.04em;
+  font-size: min(var(--most), 100cqi / var(--word));
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+}
+
+.blurb {
+  max-width: 34rem;
+  font-size: 1.0625rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 1.5rem;
+}
+
+/* Positioned, so the hidden names scroll along with it and do not widen the page. */
+.reel {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.75rem var(--gutter) 0;
+  scrollbar-width: none;
+}
+
+.reel::-webkit-scrollbar {
+  display: none;
+}
+
+.reel li {
+  flex: none;
+}
+
+.reel button {
+  display: block;
+  border-radius: var(--control);
+}
+
+.small {
+  height: 3.5rem;
+  border-radius: var(--control);
+  opacity: 0.6;
+  transition: opacity var(--quick) linear;
+}
+
+.reel button[aria-pressed='true'] .small,
+.reel button:hover .small,
+.reel button:focus-visible .small {
+  opacity: 1;
+}
+
+.reel button[aria-pressed='true'] .small {
+  box-shadow: 0 0 0 2px var(--room), 0 0 0 4px var(--tint);
+}
+
+.reel button > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* On small screens the strip sits right under the picture it controls. */
+@media (max-width: 59.99rem) {
+  .room {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stage {
+    display: contents;
+  }
+
+  .frames {
+    order: 1;
+    margin-top: var(--bar);
+  }
+
+  .reel {
+    order: 2;
+    padding-block: 0.875rem 0.25rem;
+  }
+
+  /* The text ends the section here, so a gap under a short one would show more than a jump. */
+  .text:not([data-on]) {
+    display: none;
+  }
+}
+
+@media (min-width: 60rem) {
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    padding: calc(var(--bar) + 0.75rem) var(--gutter) 0;
+  }
+
+  .frames {
+    order: 2;
+    align-self: end;
+    max-height: var(--stage);
+  }
+
+  .frame {
+    width: min(100%, calc(var(--stage) * var(--ratio)));
+  }
+
+  .picture {
+    border-radius: var(--gate);
+  }
+
+  .words {
+    order: 1;
+    align-self: end;
+  }
+
+  .text {
+    padding: 0;
+  }
+
+  .title {
+    --most: clamp(4rem, 7.6vw, 8rem);
+    margin-block: 0.625rem 1.125rem;
+  }
+
+  .reel {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+    overflow: visible;
+    padding: 1.5rem var(--gutter) 1.75rem;
+  }
+
+  .reel button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: left;
+  }
+
+  .small {
+    flex: none;
+    height: 3.25rem;
+  }
+
+  .reel button > span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    color: var(--usher);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    transition: color var(--quick) linear;
+  }
+
+  .reel button:hover > span {
+    color: var(--screen);
+  }
+
+  .reel button[aria-pressed='true'] > span {
+    color: var(--tint);
+  }
+}
+
+/* Too narrow for six names beside six pictures, so they go underneath. */
+@media (min-width: 60rem) and (max-width: 81.99rem) {
+  .room {
+    --stage: clamp(22rem, 100dvh - 17.5rem, 46rem);
+  }
+
+  .reel button {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

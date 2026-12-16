@@ -1,0 +1,58 @@
+.people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.75rem, 1fr));
+  gap: 1.25rem 0.75rem;
+  padding: 0 var(--gutter);
+}
+
+.portrait {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--gate-small);
+  background: var(--room-up);
+}
+
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: grayscale(1);
+}
+
+/* Portraits take the same dye as the film. */
+.portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--tint);
+  mix-blend-mode: multiply;
+}
+
+.name {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.role {
+  color: var(--usher);
+  font-size: 0.8125rem;
+}
+
+.others {
+  max-width: 60rem;
+  margin-top: 1.25rem;
+  padding: 0 var(--gutter);
+  color: var(--usher);
+}
+
+@media (min-width: 60rem) {
+  .people {
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 1.5rem 1rem;
+  }
+}

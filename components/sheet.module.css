@@ -1,0 +1,19 @@
+.sheet {
+  --row: clamp(7.25rem, 15vw, 14rem);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem 0.75rem;
+  padding: 0 var(--gutter);
+}
+
+/* Growing in step with the ratio keeps every frame in a row at the same height. */
+.sheet li {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  min-width: 0;
+}
+
+/* Takes up the slack, so the last row does not stretch. */
+.sheet::after {
+  content: '';
+  flex: 1000 0 0;
+}

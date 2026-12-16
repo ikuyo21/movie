@@ -1,0 +1,10 @@
+.more {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2.5rem var(--gutter) 0;
+}
+
+.more p {
+  color: var(--usher);
+}

@@ -1,0 +1,14 @@
+.house {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-bottom: var(--tabs);
+}
+
+/* A grid, so that a coloured page fills the height even when it has little on it. */
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: stretch;
+}

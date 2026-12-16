@@ -1,0 +1,34 @@
+.box pre {
+  margin: 0;
+  padding: 1rem;
+  border-radius: var(--gate-small);
+  background: var(--house);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.box code {
+  font: inherit;
+}
+
+/* Breaks inside the address, or a narrow screen would put all of it on a new line. */
+.box mark {
+  background: none;
+  color: var(--tint);
+  word-break: break-all;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin-top: 0.75rem;
+}
+
+.actions p {
+  font-size: 0.9375rem;
+}

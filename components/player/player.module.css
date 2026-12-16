@@ -1,0 +1,481 @@
+.player {
+  /* Height of the buttons and the seek bar, for whatever has to stay clear of them. */
+  --controls: 5.25rem;
+  --shade: 3rem;
+
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  user-select: none;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+}
+
+.player[data-idle] {
+  cursor: none;
+}
+
+/* On a layer of its own, so subtitles can stand in front of it and menus in front of those. */
+.player[data-started]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--controls) + var(--shade) + env(safe-area-inset-bottom));
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.78) var(--shade), rgb(0 0 0 / 0.9));
+  pointer-events: none;
+  transition: opacity 200ms linear;
+}
+
+.player[data-idle]::after {
+  opacity: 0;
+}
+
+.top,
+.controls {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 4;
+  transition: opacity 200ms linear, visibility 0s;
+}
+
+.player[data-idle] .top,
+.player[data-idle] .controls {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms linear, visibility 0s 200ms;
+}
+
+/* Dark enough behind the words for a white sky underneath. */
+.top {
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) clamp(0.5rem, 2vw, 1.5rem) 2.5rem;
+  background: linear-gradient(rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.62) 3.5rem, transparent);
+  pointer-events: none;
+}
+
+/* The end screen is dark already, and the fade would lie over its first line. */
+.player[data-ended] .top {
+  padding-bottom: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  line-height: 1.3;
+}
+
+.name a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem;
+  border-radius: var(--control);
+  pointer-events: auto;
+}
+
+.name svg {
+  flex: none;
+}
+
+.name span {
+  display: block;
+  min-width: 0;
+}
+
+.name strong {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  font-stretch: 108%;
+}
+
+.house {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border-radius: var(--control);
+  font-weight: 800;
+  font-stretch: var(--wide);
+  letter-spacing: -0.015em;
+  pointer-events: auto;
+}
+
+.name a:hover,
+.house:hover {
+  color: var(--tint);
+}
+
+.controls {
+  bottom: 0;
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem) calc(0.75rem + env(safe-area-inset-bottom));
+}
+
+.controls[hidden] {
+  display: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.row button,
+.end > a {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--control);
+  transition: color var(--quick) linear;
+}
+
+.row button:hover,
+.row button[aria-expanded='true'],
+.end > a:hover {
+  color: var(--tint);
+}
+
+.row button:focus-visible,
+.end > a:focus-visible {
+  outline-offset: -2px;
+}
+
+.sound {
+  display: flex;
+  align-items: center;
+}
+
+.sound input {
+  width: 5.5rem;
+  height: 2.75rem;
+  margin: 0 0.5rem 0 0;
+  accent-color: var(--tint);
+  cursor: pointer;
+}
+
+.time {
+  padding-left: 0.5rem;
+  color: var(--usher);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.time span {
+  color: var(--screen);
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: 0.125rem;
+  margin-left: auto;
+}
+
+.big {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  border-radius: var(--gate);
+  background: var(--tint);
+  color: var(--on-tint);
+  transform: translate(-50%, -50%);
+}
+
+.big svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.big:hover {
+  background: color-mix(in oklab, var(--tint) 78%, white);
+}
+
+.waiting {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem;
+  border: 4px solid rgb(255 255 255 / 0.22);
+  border-top-color: var(--tint);
+  border-radius: 50%;
+  animation: turn 900ms linear infinite;
+  pointer-events: none;
+}
+
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* A ring that stands still says nothing, so use the word. */
+@media (prefers-reduced-motion: reduce) {
+  .waiting {
+    display: grid;
+    place-items: center;
+    width: 8rem;
+    margin: -1.5rem -4rem;
+    border: 0;
+    border-radius: var(--control);
+    background: rgb(0 0 0 / 0.7);
+  }
+
+  .waiting span {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+}
+
+.subtitles {
+  position: absolute;
+  inset: auto 5vw calc(1.75rem + env(safe-area-inset-bottom));
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  font-size: clamp(1.125rem, 2.3vw, 2rem);
+  font-weight: 550;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  transition: transform 200ms linear;
+}
+
+.subtitles span {
+  padding: 0.0625em 0.375em;
+  background: rgb(0 0 0 / 0.72);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Lifted clear of the controls while those are showing. */
+.player:not([data-idle]) .subtitles {
+  transform: translateY(calc(1rem - var(--controls)));
+}
+
+.player:has([data-peek], .trouble) .subtitles {
+  visibility: hidden;
+}
+
+.notice {
+  position: absolute;
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: calc(var(--controls) + 1rem + env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 1rem;
+  border-radius: var(--control);
+  background: var(--seat);
+}
+
+.notice button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  color: var(--tint);
+  font-weight: 650;
+}
+
+.notice button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.trouble {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: safe center;
+  justify-items: start;
+  gap: 1rem;
+  overflow-y: auto;
+  padding: 5rem var(--gutter);
+  background: var(--room);
+}
+
+.trouble :is(h1, h2) {
+  max-width: 20ch;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.trouble p {
+  max-width: 36rem;
+  font-size: 1.125rem;
+}
+
+.trouble div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+}
+
+@media (pointer: coarse) {
+  .player {
+    --controls: 6.25rem;
+  }
+
+  .sound input,
+  .row .float {
+    display: none;
+  }
+}
+
+/* What there is no room for can still be done with the keys or the seek bar. */
+@media (max-width: 47.99rem) {
+  .sound input,
+  .row .float {
+    display: none;
+  }
+}
+
+@media (max-width: 36.99rem) {
+  .player {
+    --controls: 6.5rem;
+    --shade: 1.5rem;
+  }
+
+  .row .jump {
+    display: none;
+  }
+
+  .time {
+    position: absolute;
+    bottom: 100%;
+    left: clamp(0.75rem, 2vw, 1.5rem);
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .controls:has([data-peek]) .time {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 36.99rem) and (pointer: coarse) {
+  .player {
+    --controls: 7.5rem;
+  }
+}
+
+@media (max-width: 24rem) {
+  .notice {
+    gap: 0;
+    padding-left: 0.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .notice button {
+    padding: 0 0.75rem;
+  }
+}
+
+/* The list of episodes stands next to it and goes to the same place. */
+@media (max-width: 21.99rem) {
+  .end > .skip {
+    display: none;
+  }
+}
+
+/* A small frame on someone's page. */
+@media (max-height: 20rem) {
+  .top {
+    padding-top: 0.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .name span,
+  .name strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .big {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .big svg {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .player[data-started] .big,
+  .player[data-ended] .controls,
+  .player:has(.trouble) .controls {
+    display: none;
+  }
+
+  /* In place of the title for a moment, rather than over half of it. */
+  .notice {
+    inset: 0 0 auto;
+    justify-content: space-between;
+    min-height: 3rem;
+    border-radius: 0;
+  }
+
+  .subtitles {
+    bottom: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .trouble {
+    gap: 0.5rem;
+    padding: 3.25rem 1rem 1rem;
+  }
+
+  /* A missing film has no title bar to stay clear of. */
+  .trouble:first-child {
+    padding-top: 1rem;
+  }
+
+  .trouble :is(h1, h2) {
+    font-size: 1.25rem;
+  }
+
+  .trouble p {
+    font-size: 0.9375rem;
+  }
+}

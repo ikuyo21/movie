@@ -1,0 +1,51 @@
+/* Pages that are about you or the site, with no film of their own to set the colour. */
+.page {
+  padding: calc(var(--bar) + 1.5rem) 0 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 0 var(--gutter);
+  margin-bottom: 2rem;
+}
+
+.head h1,
+.page > h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.head p {
+  margin-top: 0.75rem;
+  max-width: 36rem;
+  color: var(--usher);
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  padding: 0 var(--gutter);
+  font-size: 1.125rem;
+}
+
+.empty p {
+  max-width: 34rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+/* Holds the space until the browser has read its storage. */
+.waiting {
+  min-height: 50dvh;
+}

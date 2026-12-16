@@ -1,0 +1,35 @@
+.names {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding: 0 var(--gutter);
+  margin: -0.5rem 0 0.75rem;
+  scrollbar-width: none;
+}
+
+.names::-webkit-scrollbar {
+  display: none;
+}
+
+.names button {
+  flex: none;
+  min-height: 2.75rem;
+  border-bottom: 2px solid transparent;
+  color: var(--usher);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: color var(--quick) linear, border-color var(--quick) linear;
+}
+
+.names button:hover {
+  color: var(--screen);
+}
+
+.names button[aria-pressed='true'] {
+  border-color: var(--tint);
+  color: var(--screen);
+}
+
+.names button:focus-visible {
+  outline-offset: -2px;
+}

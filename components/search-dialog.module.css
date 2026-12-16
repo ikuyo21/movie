@@ -1,0 +1,201 @@
+.dialog {
+  width: min(44rem, 100vw - 2rem);
+  max-width: none;
+  max-height: none;
+  margin: 1rem auto auto;
+  padding: 0;
+  border: 1px solid var(--rail);
+  border-radius: var(--gate);
+  background: var(--seat);
+  color: var(--screen);
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / 0.6);
+}
+
+.dialog::backdrop {
+  background: rgb(0 0 0 / 0.66);
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 0.5rem 0 1.125rem;
+  border-bottom: 1px solid var(--rail);
+}
+
+/* Stands in for the ring, which would run along three edges of the dialog. */
+.field:has(input:focus-visible) {
+  border-color: var(--tint);
+  box-shadow: inset 0 -2px 0 var(--tint);
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  height: 3.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.125rem;
+  outline: none;
+}
+
+.field input::placeholder {
+  color: var(--usher);
+  opacity: 1;
+}
+
+.field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--control);
+  color: var(--usher);
+}
+
+.close:hover {
+  color: var(--screen);
+}
+
+.types {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem 0;
+}
+
+.types button {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-radius: var(--control);
+  color: var(--usher);
+  font-size: 0.9375rem;
+  font-weight: 550;
+}
+
+.types button:hover {
+  color: var(--screen);
+}
+
+.types button[aria-pressed='true'] {
+  background: var(--seat-up);
+  color: var(--screen);
+}
+
+.body {
+  max-height: min(60dvh, 34rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.body[data-stale] ul {
+  opacity: 0.5;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.5rem;
+  border-radius: var(--gate-small);
+}
+
+.result:hover,
+.result:focus-visible {
+  background: var(--seat-up);
+}
+
+.result:focus-visible,
+.past:focus-visible,
+.all:focus-visible {
+  outline-offset: -2px;
+}
+
+.thumb {
+  border-radius: var(--control);
+}
+
+.words {
+  display: grid;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.facts {
+  color: var(--usher);
+  font-size: 0.875rem;
+}
+
+.note {
+  padding: 1rem 0.5rem;
+  color: var(--usher);
+}
+
+.note button {
+  min-height: 2.75rem;
+  color: var(--tint);
+  font-weight: 600;
+}
+
+.recent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5rem;
+  color: var(--usher);
+  font-size: 0.875rem;
+}
+
+.recent button,
+.past {
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border-radius: var(--control);
+}
+
+.recent button:hover,
+.past:hover {
+  color: var(--tint);
+}
+
+.past {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+
+.all {
+  display: block;
+  margin-top: 0.5rem;
+  padding: 0.875rem 0.5rem;
+  border-top: 1px solid var(--rail);
+  color: var(--tint);
+  font-weight: 600;
+}
+
+.all:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-width: 40rem) {
+  .dialog {
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .body {
+    max-height: calc(100dvh - 7.25rem);
+  }
+}

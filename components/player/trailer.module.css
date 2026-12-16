@@ -1,0 +1,10 @@
+.top {
+  height: 4.5rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) clamp(0.5rem, 2vw, 1.5rem) 0;
+}
+
+.frame {
+  width: 100%;
+  height: calc(100dvh - 4.5rem);
+  border: 0;
+}

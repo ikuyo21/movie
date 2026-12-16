@@ -1,0 +1,60 @@
+.primary,
+.secondary,
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 2.875rem;
+  padding: 0 1.25rem;
+  border-radius: var(--control);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background var(--quick) linear, border-color var(--quick) linear, color var(--quick) linear;
+}
+
+.primary:active,
+.secondary:active,
+.quiet:active {
+  transform: translateY(1px);
+}
+
+.primary {
+  background: var(--tint);
+  color: var(--on-tint);
+}
+
+.primary:hover {
+  background: color-mix(in oklab, var(--tint) 78%, white);
+}
+
+.secondary {
+  border: 1px solid var(--room-edge);
+}
+
+.secondary:hover {
+  border-color: var(--tint);
+  color: var(--tint);
+}
+
+.secondary[aria-pressed='true'] {
+  border-color: var(--tint);
+}
+
+.quiet {
+  padding: 0 0.75rem;
+  color: var(--usher);
+  font-weight: 500;
+}
+
+.quiet:hover {
+  color: var(--screen);
+}
+
+.primary:disabled,
+.secondary:disabled,
+.quiet:disabled {
+  opacity: 0.45;
+}

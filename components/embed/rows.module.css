@@ -1,0 +1,22 @@
+.rows {
+  border-top: 1px solid var(--room-line);
+}
+
+.rows > div {
+  display: grid;
+  gap: 0.125rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--room-line);
+}
+
+.rows dt {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.rows dd {
+  max-width: 36rem;
+  color: var(--usher);
+  font-size: 0.9375rem;
+}
